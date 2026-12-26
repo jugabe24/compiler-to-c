@@ -1,0 +1,63 @@
+/* ************************************************************************
+ ***
+ ***  Fichero : dec_dat
+ ***  Funcion : Biblioteca de la estructura de datos del lenguaje
+ ***            (arrays de 1 y 2 dimensiones).
+ ***
+ ***  El codigo generado incluye este fichero donde esta el programa
+ ***  principal. Las funciones estan en dec_dat.c y se compilan en la
+ ***  biblioteca estatica libdec_dat.a (make biblioteca).
+ ***
+ ***  Representacion: un array del lenguaje es un array de C del tipo base
+ ***  (entero[3] -> int v[3]; real[2][3] -> float m[2][3]). En C los
+ ***  elementos de un array 2D estan seguidos en memoria (por filas), asi que
+ ***  las operaciones elemento a elemento lo tratan como n = filas*columnas
+ ***  elementos seguidos. Por eso las funciones reciben void* y el numero de
+ ***  elementos: valen para arrays 1D y 2D.
+ ***
+ ***  Sufijos: E entero (int), R real (float), C caracter (char),
+ ***           B booleano (int, 0 = falso, 1 = verdadero).
+ ***
+ ***  Operaciones, op es '+', '-', '*' o '/':
+ ***    dd_opAA_X (r, a, op, b, n)   r[i] = a[i] op b[i]    array op array
+ ***    dd_opAV_X (r, a, op, b, n)   r[i] = a[i] op b       array op valor
+ ***    dd_opVA_X (r, a, op, b, n)   r[i] = a op b[i]       valor op array
+ ***    dd_negX   (r, a, n)          r[i] = -a[i]           menos unario
+ ***    dd_prodMatX (r, a, b, f, k, c)  r(fxc) = a(fxk) ** b(kxc)
+ ***    dd_copiaX (dst, src, n)      dst = src              asignacion
+ ***    dd_muestraX (a, dim, t1, t2) muestra el array: [1, 2] o [[1, 2], [3, 4]]
+ ***
+ ************************************************************************ */
+
+#ifndef DEC_DAT
+#define DEC_DAT
+
+#include <stdio.h>
+
+/* ---- entero ---- */
+void dd_opAA_E   (void *r, const void *a, char op, const void *b, int n);
+void dd_opAV_E   (void *r, const void *a, char op, int b, int n);
+void dd_opVA_E   (void *r, int a, char op, const void *b, int n);
+void dd_negE     (void *r, const void *a, int n);
+void dd_prodMatE (void *r, const void *a, const void *b, int f, int k, int c);
+
+/* ---- real ---- */
+void dd_opAA_R   (void *r, const void *a, char op, const void *b, int n);
+void dd_opAV_R   (void *r, const void *a, char op, float b, int n);
+void dd_opVA_R   (void *r, float a, char op, const void *b, int n);
+void dd_negR     (void *r, const void *a, int n);
+void dd_prodMatR (void *r, const void *a, const void *b, int f, int k, int c);
+
+/* ---- copia (asignacion entre arrays) ---- */
+void dd_copiaE   (void *dst, const void *src, int n);
+void dd_copiaR   (void *dst, const void *src, int n);
+void dd_copiaC   (void *dst, const void *src, int n);
+void dd_copiaB   (void *dst, const void *src, int n);
+
+/* ---- mostrar ---- */
+void dd_muestraE (const void *a, int dim, int t1, int t2);
+void dd_muestraR (const void *a, int dim, int t1, int t2);
+void dd_muestraC (const void *a, int dim, int t1, int t2);
+void dd_muestraB (const void *a, int dim, int t1, int t2);
+
+#endif

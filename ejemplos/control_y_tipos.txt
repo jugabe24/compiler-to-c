@@ -1,0 +1,56 @@
+/* Control de flujo y tipos: evaluar/cuando/defecto, romper, booleanos y los
+   operadores y/o/no/xo, reales, caracteres y ++.
+   Entrada: 5 2.5 x */
+programa control_y_tipos
+{
+  variables
+    entero n, i, suma, f;
+    real r;
+    caracter c;
+    booleano par, fin;
+  fin_variables
+
+  leer(n, r, c);
+  suma = 0;
+  i = 1;
+  mientras (i <= n)
+  {
+    suma = suma + i * i - (i - 1) / 2;
+    i++;
+  }
+  mostrar("suma = ", suma, "\n");
+
+  par = (n - n / 2 * 2) == 0;
+  si (par y n > 0)
+    mostrar("n es par\n");
+  sino
+    mostrar("n es impar\n");
+
+  f = 1;
+  i = 0;
+  fin = falso;
+  mientras (no fin)
+  {
+    i++;
+    f = f * 2;
+    si (f > 50)
+      romper;
+  }
+  mostrar("2^", i, " = ", f, "\n");
+
+  r = (r + 1.5) * 2.0 - -r;
+  mostrar("r = ", r, "\n");
+
+  evaluar (c)
+  {
+    cuando 'a': mostrar("es a\n"); romper;
+    cuando 'x': mostrar("es x\n"); romper;
+    defecto: mostrar("otro\n");
+  }
+  evaluar (n - 3)
+  {
+    cuando 1: mostrar("uno\n"); romper;
+    cuando 2: mostrar("dos\n"); romper;
+  }
+  mostrar(par xo verdadero, " ", c != 'x' o n >= 5, "\n");
+}

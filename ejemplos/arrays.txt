@@ -1,0 +1,45 @@
+/* Arrays de una y dos dimensiones con la biblioteca dec_dat. */
+programa arrays
+{
+  variables
+    entero v[3], w[3], m[2][3], n[3][2], p[2][2], i;
+    real x[2];
+    booleano bs[2];
+    caracter cs[3];
+  fin_variables
+
+  funcion entero suma(entero k)
+  {
+    variables
+      entero s, j;
+    fin_variables
+    s = 0;
+    j = 0;
+    mientras (j < k)
+    {
+      s = s + v[j];
+      j++;
+    }
+    retornar s;
+  }
+
+  v = [1, 2, 3];
+  w = v * 2 + v - [1, 1, 1];
+  mostrar("w = ", w, "\n");
+  w = 10 - 0 + w * v;
+  mostrar("w = ", w, "\n");
+  v = -v;
+  mostrar("v = ", v, ", suma = ", suma(3), "\n");
+  m = [[1, 2, 3], [4, 5, 6]];
+  n = [[1, 0], [0, 1], [1, 1]];
+  p = m ** n;
+  mostrar("m ** n = ", p, "\n");
+  i = 1;
+  p[i][i - 1] = m[1][2] * 10 + v[i + 1];
+  mostrar("p = ", p, ", p[1][0] = ", p[1][0], "\n");
+  x = [1.5, 2.0] / 2.0;
+  mostrar("x = ", x, "\n");
+  bs = [verdadero, 1 > 2];
+  cs = ['a', 'b', 'c'];
+  mostrar(bs, " ", cs, "\n");
+}

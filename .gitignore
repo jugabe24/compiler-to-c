@@ -1,0 +1,7 @@
+*.o
+*.a
+Semantico.output
+Semantico.tab.*
+lex.yy.c
+traductor
+salida/

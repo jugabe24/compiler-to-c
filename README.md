@@ -4,6 +4,51 @@ A complete compiler front end that translates a small structured language into t
 
 The language has integers, reals, characters and booleans; `si`/`sino` (if/else), `mientras` (while), `evaluar` (switch) and `romper` (break); recursive and nested functions; and one- and two-dimensional arrays with element-wise operators and a matrix product (`**`). Types are strong: there are no implicit conversions.
 
+## An example
+
+This program reads a number and prints its factorial:
+
+```
+programa demo
+{
+  variables
+    entero n, f;
+  fin_variables
+
+  f = 1;
+  leer(n);
+  mientras (n > 1)
+  {
+    f = f * n;
+    n = n - 1;
+  }
+  mostrar(f);
+}
+```
+
+The loop becomes labels, jumps and one operation per line. This is the generated C, without its comments:
+
+```c
+etiqueta1: ;
+      int temp0 ;
+      temp0= n > 1 ;
+      if (!temp0) goto etiqueta2 ;
+      {
+         {
+            int temp1 ;
+            temp1= f * n ;
+            f= temp1 ;
+         }
+         {
+            int temp1 ;
+            temp1= n - 1 ;
+            n= temp1 ;
+         }
+      }
+      goto etiqueta1 ;
+etiqueta2: ;
+```
+
 ## Build and run
 
 You need `gcc`, `make`, `flex` and `bison`.
